@@ -2,6 +2,7 @@ package com.api.model;
 
 import com.api.base.AuditableEntity;
 import com.api.base.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,10 +15,11 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Entity(name = "cart_item")
 public class CartItem extends BaseEntity {
-    private Integer quantity;
+    private int quantity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cart_id" , nullable = false)
+   // @JsonBackReference
     private Cart cart;
 
     @ManyToOne(fetch = FetchType.LAZY)

@@ -44,7 +44,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/v1/contract",
                                 "api/v1/review",
-                                "api/v1/reviews"
+                                "api/v1/reviews",
+                                "/api/v1/cart/**"
+
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

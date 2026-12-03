@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -108,6 +109,28 @@ public class ProductService {
 
         return dto;
 
+    }
+
+//    public  ProductDTO getProductById(Long productId){
+//        Product product = productRepository.findById(productId)
+//                .orElseThrow(()-> new RuntimeException("Product ID Not Valid"));
+//        ProductDTO dto = new ProductDTO();
+//        dto.setId(product.getId());
+//        dto.setName(product.getName());
+//        dto.setDescription(product.getDescription());
+//        dto.setPrice(product.getPrice());
+//        dto.setQuantity(product.getQuantity());
+//        dto.setSku(product.getSku());
+//        dto.setActive(product.getActive());
+//        dto.setImages(product.getImages());
+//
+//        return dto;
+//    }
+
+    public Product getProductEntityById(Long productId) {
+        return productRepository.findById(productId)
+                .orElseThrow(() ->
+                        new RuntimeException("Product ID Not Valid"));
     }
 
 }
