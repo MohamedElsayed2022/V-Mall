@@ -1,7 +1,6 @@
 package com.api.model;
 
 import com.api.base.BaseEntity;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 

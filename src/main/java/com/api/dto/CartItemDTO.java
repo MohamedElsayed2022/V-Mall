@@ -1,6 +1,4 @@
 package com.api.dto;
-
-import com.api.base.BaseEntity;
 import lombok.*;
 
 import java.math.BigDecimal;

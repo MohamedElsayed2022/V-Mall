@@ -1,5 +1,6 @@
 package com.api.service;
 
+import com.api.dto.CartDTO;
 import com.api.dto.CartItemDTO;
 import com.api.dto.ProductMinDTO;
 import com.api.model.Cart;
@@ -12,6 +13,8 @@ import org.springframework.stereotype.Service;
 
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -39,6 +42,25 @@ public class CartService {
                         )
                 )
                 .build();
+    }
+    private CartDTO mapToCartDTO(Cart cart) {
+        List<CartItemDTO> cartItems = cart.getItems()
+                .stream()
+                .map(this::mapToCartItemDTO).toList();
+
+        BigDecimal totalPrice = cartItems.stream()
+                .map(CartItemDTO::getSubtotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        int quantity = cartItems.stream().mapToInt(CartItemDTO::getQuantity).sum();
+
+        return CartDTO.builder()
+                .id(cart.getId())
+                .items(cartItems)
+                .totalPrice(totalPrice)
+                .totalItems(quantity)
+                .build();
+
     }
 
     public CartItemDTO addItem(int quantity, User user , Product product) {
@@ -86,7 +108,17 @@ public class CartService {
         return mapToCartItemDTO(item) ;
 
     }
-    public Cart getCartItems(User user) {
-        return cartRepository.findByUser(user).orElseThrow(()-> new RuntimeException("User Not Found "));
+    public CartDTO getCartItems(User user) {
+        Cart cart =  cartRepository.findByUser(user).orElseGet(
+                ()-> {
+                    Cart newCart = Cart.builder()
+                            .user(user)
+                            .items(new ArrayList<>())
+                            .build();
+                  return cartRepository.save(newCart);
+                }
+        );
+        return mapToCartDTO(cart);
+
     }
 }

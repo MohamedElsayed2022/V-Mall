@@ -1,12 +1,8 @@
 package com.api.model;
 
-import com.api.base.AuditableEntity;
 import com.api.base.BaseEntity;
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.math.BigDecimal;
 
 @Getter
 @Setter

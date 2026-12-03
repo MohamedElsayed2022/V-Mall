@@ -1,7 +1,7 @@
 package com.api.controller;
 
+import com.api.dto.CartDTO;
 import com.api.dto.CartItemDTO;
-import com.api.model.Cart;
 import com.api.model.Product;
 import com.api.model.User;
 import com.api.service.CartService;
@@ -28,7 +28,7 @@ public class CartController {
       return cartService.addItem(quantity, user, product);
     }
     @GetMapping("cart")
-    public Cart getCart(Authentication authentication) {
+    public CartDTO getCart(Authentication authentication) {
          User user = (User) authentication.getPrincipal();
 
         return cartService.getCartItems( user);
