@@ -121,4 +121,16 @@ public class CartService {
         return mapToCartDTO(cart);
 
     }
+    public String deleteItem (Long productId , User user){
+        Cart cart = cartRepository.findByUser(user)
+                .orElseThrow(()-> new RuntimeException("Cart Not Found"));
+
+        CartItem item = cart.getItems().stream().filter(cartItem -> cartItem.getId()
+                .equals(productId)).findFirst().orElseThrow(() -> new RuntimeException("Product Not Found in Cart"));
+
+        cart.getItems().remove(item);
+        cartRepository.save(cart);
+        return "Product removed from cart successfully";
+
+    }
 }

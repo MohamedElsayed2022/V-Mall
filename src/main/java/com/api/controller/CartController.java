@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/")
+@RequestMapping("/api/v1/cart")
 public class CartController {
     private final CartService cartService;
     private final ProductService productService;
 
 
-    @PostMapping("cart")
+    @PostMapping("addItem")
     public CartItemDTO addItem(@RequestParam int quantity,
                                @RequestParam Long productId ,
                                Authentication authentication
@@ -27,10 +27,16 @@ public class CartController {
         Product product = productService.getProductEntityById(productId);
       return cartService.addItem(quantity, user, product);
     }
-    @GetMapping("cart")
+    @GetMapping("getItems")
     public CartDTO getCart(Authentication authentication) {
          User user = (User) authentication.getPrincipal();
 
         return cartService.getCartItems( user);
+    }
+
+    @DeleteMapping("cartItems/{productId}")
+    public String deleteItem(@PathVariable Long productId , Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return  cartService.deleteItem(productId, user);
     }
 }
